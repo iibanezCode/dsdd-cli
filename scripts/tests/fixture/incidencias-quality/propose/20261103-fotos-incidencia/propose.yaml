@@ -1,0 +1,38 @@
+schema: 1
+reference: 20261103-fotos-incidencia
+title: Adjuntar fotos a una incidencia desde la app
+summary: >
+  Los técnicos podrán adjuntar fotos a una incidencia desde la app, con la cámara o desde la galería,
+  y se verán también en la web. El aviso por correo de cada adjunto se sustituye por un aviso en el móvil.
+requested_on: 2026-10-30
+status: closed
+closed:
+  date: 2026-11-05
+  by: Responsable Demo
+proposals_sent: []
+planned_versions:
+  incidencias-backend: 2.5.0
+  incidencias-app: 3.2.0
+sprints:
+  - id: S1
+    name: Fotos desde la app
+  - id: S2
+    name: Acceso desde el móvil
+features:
+  - id: T01
+    name: photo-attach
+    description: Adjuntar fotos desde la app, con un máximo de 5, y quitar el correo por adjunto
+    sprint: S1
+    repos: [incidencias-backend, incidencias-app]
+  - id: T02
+    name: attach-after-closing
+    description: Permitir adjuntos durante las 24 horas siguientes al cierre
+    sprint: S1
+    repos: [incidencias-backend, incidencias-app]
+    depends_on: [T01]
+  - id: T03
+    name: mobile-login
+    description: Entrar desde la app del móvil con las mismas credenciales que en la web
+    sprint: S2
+    repos: [incidencias-backend, incidencias-app]
+client_comments: []

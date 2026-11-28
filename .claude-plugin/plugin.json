@@ -1,0 +1,11 @@
+{
+  "name": "batura-quality",
+  "description": "Proceso de calidad de Batura: specs por módulo, specs en formato 2 (defectos conocidos en lista, historia por módulo, Evidence con su commit, migración por producto), propose troceadas en features y sprints con el delta como parche, propuesta al cliente, planes por feature en la rama de la propose con su Evidence, entregas de develop en cuatro momentos con regresión por impacto y PR a main e informe de calidad",
+  "version": "0.6.0",
+  "author": {
+    "name": "Batura Mobile",
+    "email": "ruben@baturamobile.com"
+  },
+  "repository": "https://bitbucket.org/baturamobile/claude-mds",
+  "keywords": ["batura", "quality", "specs", "validation-cases", "implementation-plan", "quality-report"]
+}

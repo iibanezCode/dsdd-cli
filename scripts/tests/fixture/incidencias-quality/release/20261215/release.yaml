@@ -1,0 +1,17 @@
+schema: 1
+release: 20261215
+status: planned
+delivered_on:
+environment: staging
+proposes: [20261103-fotos-incidencia]
+repos:
+  incidencias-backend:
+    version: 2.5.0
+    branch: develop
+    commit: COMMIT_BACKEND
+    automated_results: local
+  incidencias-app:
+    version: 3.2.0
+    branch: develop
+    commit: COMMIT_APP
+    automated_results: local

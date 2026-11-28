@@ -1,0 +1,34 @@
+schema: 1
+release: 20261215
+executions:
+  - id: INC-025
+    platform: iOS
+    result: OK
+    date: 2026-12-10
+    by: Tester Demo
+    note: iPhone 15, iOS 26
+    issue: ""
+  - id: INC-025
+    platform: Android
+    result: KO
+    date: 2026-12-10
+    by: Tester Demo
+    note: ""
+    issue: INC-345
+  - id: INC-025
+    platform: Android
+    result: OK
+    date: 2026-12-11
+    by: Tester Demo
+    note: after the fix
+    issue: ""
+  - id: INC-026
+    platform: Android
+    result: KO
+    date: 2026-12-11
+    by: Tester Demo
+    issue: INC-346
+    delivered_with_issue:
+      decided_by: Responsable Demo
+      reason: the limit message is shown in English; the limit itself works
+      fix_in: 3.2.1

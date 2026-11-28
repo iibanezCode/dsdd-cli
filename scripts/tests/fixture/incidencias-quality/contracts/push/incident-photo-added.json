@@ -1,0 +1,6 @@
+{
+  "type": "INCIDENT_PHOTO_ADDED",
+  "incidentId": 4512,
+  "title": "Nueva foto en la incidencia 4512",
+  "body": "Se ha añadido una foto a la incidencia 4512"
+}

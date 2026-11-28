@@ -1,0 +1,22 @@
+schema: 1
+product: incidencias
+name: Gestión de Incidencias
+client: Cliente Demo, S.A.
+language: es
+team_language: en
+spec_format: 2
+repos:
+  - name: incidencias-backend
+    url: git@bitbucket.org:example/incidencias-backend.git
+    stack: springboot
+    platforms: [Backend]
+  - name: incidencias-app
+    url: git@bitbucket.org:example/incidencias-app.git
+    stack: angular
+    platforms: [Web, iOS, Android]
+modules:
+  - prefix: LOGIN
+    name: Inicio de sesión
+  - prefix: INC
+    name: Incidencias
+e2e: false

@@ -1,0 +1,23 @@
+# plan · implementing a closed plan
+
+Part of the `plan` skill, kept apart because it is read at one moment: right before implementing a feature whose plan in this repo is `Closed`, in a new session. **This session reads only this file and the plan**: not the data model, the catalog or the other annexes (a finding is the exception: [spec-changes.md](spec-changes.md)). The principles of the skill (SKILL.md §1) apply here too.
+
+## Before the first line of code
+
+1. **Stand on `feature/<reference>`**, the branch of the plan: clean tree, and ask before a checkout. Everything goes there; never another branch.
+2. **Has the code moved since the plan was verified?** `git fetch`; if `origin/develop` has commits this branch lacks (another propose's sprint), bring them in (`git merge --no-ff origin/develop`, asking first). Then `git diff --name-only <commit>...origin/develop`, where `<commit>` is the one of `Closed on <date> at <commit>` (three dots: only what `develop` brought since). Cross the list with the files the plan's phases touch (current state, changes, new files, affected tests). A new migration in the folder where the plan adds one counts too: another feature may have taken its number.
+3. **No file in common:** implement as is, whatever the time since closing. Report `Code unchanged for the plan since <sha7>`.
+4. **Files in common:** run the `plan-verifier` **only on the phases that touch them** (give it the phases). Fix every `wrong` item in the plan as in SKILL.md §4.3, update `Closed on <date> at <commit>` with the new commit and commit the plan; then implement. Report `Re-verified phases 2, 4: 1 wrong (fixed) · now at <sha7>`.
+
+## While implementing
+
+- Phase by phase, in the plan's order; red, then green, for every phase's tests. Each phase says where (`<path>:<lines> · <symbol>`) and what changes in one line: read those lines, then write the code; migrations and contracts are literal in the plan.
+- A closed phase that turns out wrong: stop that phase, set it back to `In progress`, re-detail it and close the plan again once it is `Detailed`. The rest stays closed.
+- A finding (a spec that cannot be implemented, a case that cannot be automated, a defect): [spec-changes.md](spec-changes.md). If it blocks, stop the feature until the `propose-review`, and tell the person to push the branch.
+
+## When the feature is done
+
+0. **Every Automated case has a test that ran** (R77). With the JUnit XML of the last local run (green), run `uv run <plugin>/scripts/collect_run.py <quality repo> --dry-run <repo> <where the XML landed>… --propose <ref> --feature T<NN>`. It lists the feature's cases that are `Automated` on this repo's platforms and that no test carrying their ID (in its name, or linked in `specs/_tests.yaml`) ran. For each one, either write the test (red, then green, and run the check again) or, if it cannot be automated, record a `not-automatable` finding ([spec-changes.md](spec-changes.md)); the mode changes only through `propose-review`. **No `Implemented on` while the list is not empty** without its finding. Report `Automated cases of T<NN>: 6 with a test` or one line per case and what was done.
+1. **`Implemented on` and `### Evidence`** (R81), in the plan, in one commit with the last code (never AI attribution): the line `**Implemented on** <yyyy-mm-dd>` on its own, right under `**Plan:**` in the plan's status, and at the end of the plan one line per new or modified requirement this feature implements in this repo, `- <PREFIX>-R<NN>: <repo> <path>:<line> · <symbol>`: where the code decides the behaviour (class and method, component, route…), the line at this commit. A requirement split across features gets a line in each plan. Right after it, `### Entry points` (R84): one line per entry point of this repo the feature creates or changes, `- <map key> → <PREFIX>-R<NN>[, …]` (keys of data model §4.15: `POST /api/x`, `route y`, `screen Z`, `job Class.method`); none if it adds or changes no entry point. **Nothing is written in the quality repo**: the closing of `deliver` copies these blocks into the delta. `Implemented on` is the only mark of a finished feature; `status` reads it on `origin/feature/<reference>`.
+2. **Push and merge are the person's:** tell them to push `feature/<reference>`. If this feature closes its sprint in this repo (`uv run <plugin>/scripts/status.py <quality repo> <ref>` shows `<repo> ✓` for the sprint), tell them to merge it into `develop` (`git switch develop && git merge --no-ff feature/<reference>`, no pull request) and push both, so QA tests the sprint there.
+3. Report `<ref>/T<NN> Implemented in <repo>: 5 phases · 12 tests · Evidence for INC-R02`, and the next step: `plan` for the next feature (`status.py --next`), **in a new session**.
