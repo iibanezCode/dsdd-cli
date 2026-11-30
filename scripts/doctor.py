@@ -229,9 +229,10 @@ def main() -> int:
             continue
         if product.get("profile") == "internal":
             configured_ref = repo_def.get("integration_ref")
-            runner = repo_def.get("runner") or {}
             print(line("OK" if (repo / "AGENTS.md").is_file() else "MISSING", "AGENTS.md"))
-            print(line("OK" if runner.get("command") else "MISSING", "runner.command"))
+            if "runner" in repo_def:
+                runner = repo_def.get("runner") or {}
+                print(line("OK" if runner.get("command") else "MISSING", "runner.command"))
             git_root = git(repo, "rev-parse", "--show-toplevel", check=False)
             print(line("OK" if git_root == str(repo) else "MISSING", f"Git root {repo}"))
             if not configured_ref or not ref_exists(repo, configured_ref):
