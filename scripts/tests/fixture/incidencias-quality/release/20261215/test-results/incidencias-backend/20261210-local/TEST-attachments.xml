@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.example.incidencias.AttachmentUseCaseTest" tests="5" failures="0" errors="0" skipped="0">
-  <testcase name="test_INC_025_storesPhotoAndEmitsPush()" classname="com.example.incidencias.AttachmentUseCaseTest"/>
-  <testcase name="test_INC_026_rejectsSixthPhoto()" classname="com.example.incidencias.AttachmentUseCaseTest"/>
-  <testcase name="test_INC_011_rejectsAttachmentAfter24h()" classname="com.example.incidencias.AttachmentUseCaseTest"/>
-  <testcase name="test_LOGIN_001_logsIn()" classname="com.example.incidencias.LoginUseCaseTest"/>
-  <testcase name="parsesMultipart()" classname="com.example.incidencias.MultipartParserTest"/>
-</testsuite>

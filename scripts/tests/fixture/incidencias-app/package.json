@@ -1,1 +1,0 @@
-{ "name": "incidencias-app", "version": "3.1.0", "dependencies": { "@angular/core": "21.0.0" }, "devDependencies": { "karma": "6.4.0" } }
