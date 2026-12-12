@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsdd-cli"
+version = "0.1.0"
+description = "Portable command-line entry point that delegates to a DSDD checkout"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+dsdd = "dsdd_cli:main"
+
+[tool.setuptools]
+py-modules = ["dsdd_cli"]
